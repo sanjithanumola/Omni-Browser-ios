@@ -1,0 +1,35 @@
+workflows:
+  android-workflow:
+    name: Omni Browser Android Build
+    max_build_duration: 60
+    instance_type: linux_x2
+
+    environment:
+      java: 17
+
+    scripts:
+      - name: Check Android project structure
+        script: |
+          if [ ! -f "gradlew" ]; then
+            echo "ERROR: gradlew is missing. Add the Gradle wrapper to the repository."
+            exit 1
+          fi
+
+          if [ ! -f "app/build.gradle.kts" ]; then
+            echo "ERROR: app/build.gradle.kts is missing. Add the Android app module before building."
+            exit 1
+          fi
+
+      - name: Make Gradle wrapper executable
+        script: chmod +x ./gradlew
+
+      - name: Build debug APK
+        script: ./gradlew assembleDebug
+
+    artifacts:
+      - app/build/outputs/**/*.apk
+      - app/build/outputs/**/*.aab
+
+    publishing:
+      email:
+        recipients: []
