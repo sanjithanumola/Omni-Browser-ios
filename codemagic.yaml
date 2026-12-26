@@ -29,7 +29,3 @@ workflows:
     artifacts:
       - app/build/outputs/**/*.apk
       - app/build/outputs/**/*.aab
-
-    publishing:
-      email:
-        recipients: []
